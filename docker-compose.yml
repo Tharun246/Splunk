@@ -1,0 +1,26 @@
+
+services:
+  splunk:
+    image: splunk/splunk:latest
+    container_name: splunk-new
+    hostname: splunk-new
+
+    ports:
+      - "8000:8000"
+      - "8088:8088"
+      - "8089:8089"
+
+    environment:
+      SPLUNK_GENERAL_TERMS: "--accept-sgt-current-at-splunk-com"
+      SPLUNK_START_ARGS: "--accept-license"
+      SPLUNK_PASSWORD: "YourStrongPassword123!"
+
+    volumes:
+      - splunk-clean-var:/opt/splunk/var
+      - splunk-clean-etc:/opt/splunk/etc
+
+    restart: unless-stopped
+
+volumes:
+  splunk-clean-var:
+  splunk-clean-etc:

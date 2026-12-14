@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN" packages="com.splunk.logging">
+
+    <Appenders>
+
+        <!-- Logs in the application console -->
+        <Console name="Console" target="SYSTEM_OUT">
+            <PatternLayout
+                    pattern="%d{ISO8601} %-5level [%t] %c - %msg%n%throwable"/>
+        </Console>
+
+        <!-- Sends logs to Splunk -->
+        <SplunkHttp
+                name="SplunkHttp"
+                url="http://localhost:8088"
+                token="12629756-a90c-4627-8a9d-17d3ba115c2a"
+                host="localhost"
+                index="main"
+                type="event"
+                source="spring_boot"
+                sourcetype="log4j"
+                messageFormat="text"
+                batch_size_count="1">
+
+            <PatternLayout pattern="%m"/>
+
+        </SplunkHttp>
+
+    </Appenders>
+
+    <Loggers>
+
+        <Root level="INFO">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="SplunkHttp"/>
+        </Root>
+
+    </Loggers>
+
+</Configuration>
