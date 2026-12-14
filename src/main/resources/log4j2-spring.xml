@@ -1,14 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Configuration status="WARN" packages="com.splunk.logging">
-
     <Appenders>
-
         <!-- Logs in the application console -->
         <Console name="Console" target="SYSTEM_OUT">
             <PatternLayout
-                    pattern="%d{ISO8601} %-5level [%t] %c - %msg%n%throwable"/>
+                    pattern="%d{ISO8601} %-5level [%t] [%X{requestId}] %c - %msg%n%throwable"/>
         </Console>
-
         <!-- Sends logs to Splunk -->
         <SplunkHttp
                 name="SplunkHttp"
@@ -22,7 +19,7 @@
                 messageFormat="text"
                 batch_size_count="1">
 
-            <PatternLayout pattern="%m"/>
+            <PatternLayout pattern="%d{ISO8601} %-5level [%t] [%X{requestId}] %c - %m"/>
 
         </SplunkHttp>
 
