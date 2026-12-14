@@ -151,16 +151,7 @@ If other starters (e.g. `spring-boot-starter-web`) pull Logback back in, exclude
 Notes:
 - `url` must be `http://` because SSL is off in HEC.
 - The pattern includes timestamp, level and logger so you can search by level in Splunk.
-- `batch_size_count="1"` sends each log immediately. Good for local testing; raise it for real workloads.
 - If the app itself runs in Docker, replace `localhost` with `splunk-new` (same compose network) or `host.docker.internal`.
-
-### Provide the token as an environment variable
-
-The variable must be visible to the process running the app.
-
-- **IntelliJ:** Run Configuration → Environment variables → `token=<your-token>`
-- **PowerShell:** `$env:token="<your-token>"` then `mvn spring-boot:run`
-- **Linux / macOS:** `export token=<your-token>`
 
 Never commit the real token to Git.
 
